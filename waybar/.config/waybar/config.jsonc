@@ -1,0 +1,15 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [],
+  "clock": {
+    "format": "{:%H:%M}"
+  },
+  "modules-center": [
+    "clock"
+  ]
+}

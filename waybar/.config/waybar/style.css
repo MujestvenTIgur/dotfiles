@@ -1,0 +1,149 @@
+* {
+  font-family: monospace;
+  font-size: 12px;
+  border: none;
+  border-radius: 0;
+}
+window#waybar {
+  background: #0d0d0d;
+  color: #e5e5e5;
+  border-bottom: 1px solid #262626;
+}
+#workspaces button {
+  color: #737373;
+  padding: 0 8px;
+}
+#workspaces button.active {
+  color: #ffffff;
+  background: #1c1c1c;
+}
+#clock {
+  color: #e5e5e5;
+  padding: 0 12px;
+}
+
+/* Monochrome glass + #D2AF28 amber-gold overrides */
+window#waybar {
+background-color: rgba(10, 10, 12, 0.72);
+color: #e6d89c;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+color: #d2af28;
+border-bottom: 2px solid #d2af28;
+}
+
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio {
+color: #d8d4c8;
+padding: 0 8px;
+}
+
+/* Floating Waybar offset */
+window#waybar {
+margin: 6px 10px 0 10px;
+border-radius: 8px;
+border: 1px solid rgba(210, 175, 40, 0.35);
+}
+
+/* Workspaces "cage" pill */
+#workspaces {
+  background-color: rgba(10, 10, 12, 0.85);
+  border: 1px solid rgba(210, 175, 40, 0.55);
+  border-radius: 10px;
+  padding: 2px 6px;
+  margin: 4px 6px 4px 4px;
+}
+
+#workspaces button {
+  color: rgba(230, 216, 156, 0.55);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0 8px;
+  margin: 0 2px;
+  transition: all 0.2s ease;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: #0a0a0c;
+  background-color: #d2af28;
+  font-weight: bold;
+}
+
+#workspaces button:hover {
+  color: #d2af28;
+  background-color: rgba(210, 175, 40, 0.15);
+}
+
+/* Bigger, heavier workspace labels */
+#workspaces {
+  padding: 3px 7px;
+}
+
+#workspaces button {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 9px;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  font-weight: 800;
+}
+
+/* Slightly larger, heavier workspace labels */
+#workspaces {
+padding: 4px 8px;
+}
+
+#workspaces button {
+font-size: 16px;
+font-weight: 900;
+padding: 1px 10px;
+}
+
+
+
+/* Medium-tight workspace spacing */
+#workspaces {
+  padding: 3px 5px;
+}
+
+#workspaces button {
+  margin: 0 1px;
+  padding: 1px 8px;
+  min-width: 0;
+}
+
+/* Centered big white clock */
+#clock,
+#clock * {
+font-size: 16px;
+font-weight: 800;
+color: #ffffff;
+padding: 0 12px;
+}
+
+/* Power button cage */
+#custom-power {
+  background-color: #0a0a0c;
+  color: #d2af28;
+  border: 1px solid #d2af28;
+  border-radius: 8px;
+  padding: 1px 10px;
+  margin: 3px 4px 3px 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#custom-power:hover {
+  background-color: #d2af28;
+  color: #0a0a0c;
+}
