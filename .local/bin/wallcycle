@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALL_DIR="$HOME/Pictures/Wallpapers"
+LINK="$HOME/.config/hypr/current_wallpaper"
+STATE="$HOME/.cache/wallpaper_index"
+DIR="${1:-next}"
+
+mkdir -p "$HOME/.cache" "$(dirname "$LINK")"
+
+mapfile -d '' -t WALLS < <(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) -print0 | sort -z)
+TOTAL=${#WALLS[@]}
+[ "$TOTAL" -eq 0 ] && exit 1
+
+INDEX=0
+if [ -f "$STATE" ]; then
+    INDEX=$(cat "$STATE" 2>/dev/null || echo 0)
+fi
+
+if [ "$DIR" = "prev" ]; then
+    INDEX=$(( (INDEX - 1 + TOTAL) % TOTAL ))
+else
+    INDEX=$(( (INDEX + 1) % TOTAL ))
+fi
+
+printf '%s\n' "$INDEX" > "$STATE"
+ln -sfn "${WALLS[$INDEX]}" "$LINK"
+
+pkill -x swaybg 2>/dev/null || true
+sleep 0.1
+setsid -f swaybg -i "$LINK" -m fill >/tmp/swaybg.log 2>&1

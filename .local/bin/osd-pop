@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LABEL="${1:-VOL}"
+VAL="${2:-0}"
+[ "$VAL" -lt 0 ] && VAL=0
+[ "$VAL" -gt 100 ] && VAL=100
+
+FILLED=$(( VAL / 10 ))
+EMPTY=$(( 10 - FILLED ))
+BAR=$(printf '█%.0s' $(seq 1 $FILLED) 2>/dev/null || true)
+PAD=$(printf '░%.0s' $(seq 1 $EMPTY) 2>/dev/null || true)
+
+printf '{"text":"%s  %s%s  %d%%"}\n' "$LABEL" "$BAR" "$PAD" "$VAL" > /tmp/hypr-osd.json
+
+if ! pgrep -f "waybar -c .*/waybar-osd/config.jsonc" >/dev/null 2>&1; then
+  setsid -f waybar -c ~/.config/waybar-osd/config.jsonc -s ~/.config/waybar-osd/style.css >/tmp/waybar-osd.log 2>&1
+else
+  pkill -RTMIN+8 -f "waybar -c .*/waybar-osd/config.jsonc" 2>/dev/null || true
+fi
+
+# Reset hide timer so rapid headset/key repeats keep the bar alive smoothly
+PIDFILE="/tmp/hypr-osd-timer.pid"
+[ -f "$PIDFILE" ] && kill "$(cat "$PIDFILE")" 2>/dev/null || true
+(
+  sleep 1.4
+  pkill -f "waybar -c .*/waybar-osd/config.jsonc" 2>/dev/null || true
+) >/dev/null 2>&1 &
+echo $! > "$PIDFILE"

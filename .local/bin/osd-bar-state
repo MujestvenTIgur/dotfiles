@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+FILE="/tmp/hypr-osd.json"
+[ -f "$FILE" ] && cat "$FILE" || echo '{"text":"VOL 0%","class":"idle"}'

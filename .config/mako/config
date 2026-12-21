@@ -1,0 +1,10 @@
+background-color=#100f0cef
+text-color=#f5deb3
+border-color=#d4af37
+border-size=1
+border-radius=6
+progress-color=over #d4af37
+default-timeout=1500
+anchor=top-center
+width=320
+margin=12

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+pactl subscribe | while read -r line; do
+  case "$line" in
+    *"'change' on sink"*|*"'new' on sink"*)
+      if wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | grep -q MUTED; then
+        ~/.local/bin/osd-pop "MUTE" 0
+      else
+        VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{print int($2 * 100)}')
+        ~/.local/bin/osd-pop "HEADSET" "${VOL:-0}"
+      fi
+      ;;
+  esac
+done

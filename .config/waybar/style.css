@@ -1,0 +1,138 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Floating pill containers */
+#workspaces,
+#window,
+#custom-expand-icon,
+#tray,
+#backlight,
+#bluetooth,
+#pulseaudio,
+#power-profiles-daemon,
+#network,
+#memory,
+#cpu,
+#battery,
+#custom-weather,
+#clock,
+#idle_inhibitor,
+#mpris {
+  background-color: rgba(16, 15, 12, 0.94);
+  color: #f5deb3;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 4px;
+  padding: 3px 10px;
+  margin: 2px 3px;
+}
+
+/* Workspaces: segmented boxes */
+#workspaces {
+  padding: 0;
+}
+
+#workspaces button {
+  color: #f5deb3;
+  padding: 3px 10px;
+  border-right: 1px solid rgba(212, 175, 55, 0.25);
+  background: transparent;
+}
+
+#workspaces button:last-child {
+  border-right: none;
+}
+
+#workspaces button.active {
+  background-color: #d4af37;
+  color: #111111;
+  font-weight: 700;
+}
+
+#workspaces button:hover {
+  background-color: rgba(245, 222, 179, 0.18);
+  color: #ffffff;
+}
+
+/* Center window title */
+#window {
+  color: #ffffff;
+  padding: 3px 14px;
+}
+
+window#waybar.empty #window {
+  background: transparent;
+  border: none;
+}
+
+/* Right-side cluster */
+#cpu,
+#memory,
+#battery,
+#custom-weather,
+#clock {
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+#clock {
+  color: #ffffff;
+  border-color: rgba(245, 222, 179, 0.7);
+  font-weight: 700;
+}
+
+#battery.warning {
+  color: #f5deb3;
+  border-color: #d4af37;
+}
+
+#battery.critical {
+  background-color: #d4af37;
+  color: #111111;
+  font-weight: 700;
+}
+
+#custom-power {
+  background-color: rgba(16, 15, 12, 0.94);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 4px;
+  padding: 3px 10px;
+  margin: 2px 3px;
+}
+
+#custom-power:hover {
+  background-color: #d4af37;
+  color: #111111;
+}
+
+#custom-osd {
+  background-color: rgba(16, 15, 12, 0.96);
+  color: #f5deb3;
+  border: 1px solid #d4af37;
+  border-radius: 0px;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0px;
+  padding: 0px;
+  margin-left: 0px;
+  opacity: 0;
+  transition: min-width 220ms ease, opacity 180ms ease, padding 180ms ease, margin-left 180ms ease;
+}
+
+#custom-osd.active {
+  min-width: 180px;
+  padding: 4px 12px;
+  margin-left: 8px;
+  opacity: 1;
+}
